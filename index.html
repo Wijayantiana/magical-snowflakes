@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Magical Snowflakes</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    overflow: hidden;
+    background: linear-gradient(
+        180deg,
+        #101d42,
+        #304b78,
+        #b4d7ed
+    );
+}
+
+.scene {
+    width: 100vw;
+    height: 100vh;
+    position: relative;
+    overflow: hidden;
+}
+
+.snowflake {
+    position: absolute;
+    top: -60px;
+    object-fit: contain;
+    pointer-events: none;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(-60px) rotate(0deg);
+    }
+
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="scene" id="scene"></div>
+
+<script>
+
+const images = [
+    "snow1.png",
+    "snow2.png",
+    "snow3.png"
+];
+
+const scene = document.getElementById("scene");
+
+for (let i = 0; i < 35; i++) {
+
+    const snow = document.createElement("img");
+
+    snow.src = images[i % images.length];
+
+    snow.className = "snowflake";
+
+    snow.style.left = Math.random() * 100 + "%";
+
+    const size = 15 + Math.random() * 35;
+
+    snow.style.width = size + "px";
+    snow.style.height = size + "px";
+
+    snow.style.animationDuration =
+        (5 + Math.random() * 10) + "s";
+
+    snow.style.animationDelay =
+        (-Math.random() * 15) + "s";
+
+    snow.style.opacity =
+        0.4 + Math.random() * 0.6;
+
+    scene.appendChild(snow);
+}
+
+</script>
+
+</body>
+</html>
